@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dr. HydroGuard — Premium Alkaline Water</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#020f1e;
+  --deep:#041628;
+  --aqua:#00d4ff;
+  --aqua2:#00ffcc;
+  --gold:#c9a84c;
+  --glass:rgba(0,212,255,0.07);
+  --border:rgba(0,212,255,0.18);
+  --text:#e8f4ff;
+  --muted:#6fa8c8;
+  --card:rgba(4,22,40,0.85);
+  --success:#00e676;
+  --warn:#ffab40;
+  --red:#ff5252;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--navy);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+  cursor:none;
+}
+/* ── Custom Cursor ── */
+#cursor{position:fixed;width:12px;height:12px;background:var(--aqua);border-radius:50%;pointer-events:none;z-index:9999;transition:transform .15s,background .2s;mix-blend-mode:screen}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(0,212,255,0.5);border-radius:50%;pointer-events:none;z-index:9998;transition:all .3s cubic-bezier(.16,1,.3,1)}
+body:hover #cursor{transform:scale(1)}
+a:hover~#cursor,button:hover~#cursor{transform:scale(2.5);background:var(--aqua2)}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--deep)}
+::-webkit-scrollbar-thumb{background:var(--aqua);border-radius:4px}
+
+/* ── Noise Texture Overlay ── */
+body::before{
+  content:'';
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:1000;opacity:0.4;
+}
+
+/* ── Background Ambient ── */
+.bg-ambient{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;overflow:hidden;
+}
+.orb{
+  position:absolute;border-radius:50%;filter:blur(120px);opacity:0.12;animation:drift 20s ease-in-out infinite;
+}
+.orb1{width:700px;height:700px;background:radial-gradient(#00d4ff,transparent);top:-200px;left:-200px;animation-delay:0s}
+.orb2{width:500px;height:500px;background:radial-gradient(#00ffcc,transparent);bottom:-150px;right:-100px;animation-delay:-7s}
+.orb3{width:400px;height:400px;background:radial-gradient(#0066ff,transparent);top:40%;left:55%;animation-delay:-14s}
+@keyframes drift{
+  0%,100%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(40px,-30px) scale(1.05)}
+  66%{transform:translate(-20px,40px) scale(0.97)}
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  padding:18px 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(2,15,30,0.6);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:all .3s;
+}
+nav.scrolled{padding:12px 5%;background:rgba(2,15,30,0.92)}
+.logo{
+  font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;
+  background:linear-gradient(135deg,var(--aqua),var(--aqua2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  letter-spacing:-0.02em;
+}
+.logo span{font-style:italic;font-weight:700}
+.nav-links{display:flex;gap:32px;list-style:none;align-items:center}
+.nav-links a{
+  color:var(--muted);font-size:.88rem;text-decoration:none;
+  letter-spacing:.04em;transition:color .2s;text-transform:uppercase;font-weight:500;
+}
+.nav-links a:hover{color:var(--aqua)}
+.nav-actions{display:flex;gap:14px;align-items:center}
+.btn-nav{
+  padding:8px 20px;border-radius:50px;font-size:.85rem;font-weight:600;
+  cursor:pointer;border:1px solid var(--aqua);color:var(--aqua);
+  background:transparent;transition:all .25s;letter-spacing:.04em;
+  font-family:'DM Sans',sans-serif;
+}
+.btn-nav:hover{background:var(--aqua);color:var(--navy)}
+.btn-nav.filled{background:linear-gradient(135deg,var(--aqua),var(--aqua2));color:var(--navy);border:none}
+.btn-nav.filled:hover{opacity:.85;transform:translateY(-1px)}
+.cart-badge{
+  position:relative;display:inline-flex;
+}
+.cart-badge .badge{
+  position:absolute;top:-6px;right:-6px;
+  background:var(--gold);color:var(--navy);
+  width:18px;height:18px;border-radius:50%;
+  font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:24px;height:2px;background:var(--aqua);border-radius:2px;transition:.3s}
+.points-pill{
+  background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.4);
+  border-radius:50px;padding:5px 14px;font-size:.78rem;font-weight:600;color:var(--gold);
+  display:flex;align-items:center;gap:6px;
+}
+.points-pill .icon{font-size:1rem}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:120px 5% 80px;position:relative;overflow:hidden;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;
+  align-items:center;width:100%;max-width:1300px;margin:0 auto;
+}
+.hero-left{position:relative;z-index:2}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);
+  border-radius:50px;padding:6px 16px;font-size:.78rem;font-weight:600;
+  color:var(--aqua);letter-spacing:.08em;text-transform:uppercase;margin-bottom:24px;
+}
+.hero-tag::before{content:'◆';font-size:.5rem}
+h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.2rem,6vw,5.5rem);
+  font-weight:300;line-height:1.05;
+  color:var(--text);letter-spacing:-0.02em;
+  margin-bottom:12px;
+}
+h1 em{
+  font-style:italic;font-weight:600;
+  background:linear-gradient(135deg,var(--aqua),var(--aqua2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-sub{
+  font-size:1.08rem;color:var(--muted);line-height:1.7;
+  max-width:480px;margin-bottom:40px;font-weight:300;
+}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary{
+  padding:14px 32px;border-radius:50px;font-size:.95rem;font-weight:600;
+  background:linear-gradient(135deg,var(--aqua),var(--aqua2));
+  color:var(--navy);border:none;cursor:pointer;
+  transition:all .3s;font-family:'DM Sans',sans-serif;
+  box-shadow:0 0 30px rgba(0,212,255,0.3);letter-spacing:.02em;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(0,212,255,0.5)}
+.btn-outline{
+  padding:14px 32px;border-radius:50px;font-size:.95rem;font-weight:600;
+  background:transparent;color:var(--text);
+  border:1px solid rgba(255,255,255,0.2);cursor:pointer;
+  transition:all .3s;font-family:'DM Sans',sans-serif;
+}
+.btn-outline:hover{border-color:var(--aqua);color:var(--aqua)}
+.hero-stats{
+  display:flex;gap:36px;margin-top:48px;padding-top:36px;
+  border-top:1px solid rgba(255,255,255,0.07);
+}
+.stat-item .num{
+  font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;
+  background:linear-gradient(135deg,var(--aqua),var(--aqua2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.stat-item .label{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+
+/* Hero visual */
+.hero-right{position:relative;display:flex;justify-content:center;align-items:center;z-index:2}
+.water-ring{
+  position:absolute;width:500px;height:500px;
+  border:1px solid rgba(0,212,255,0.1);border-radius:50%;
+  animation:spin 30s linear infinite;
+}
+.water-ring::before{
+  content:'';position:absolute;top:-2px;left:50%;
+  width:4px;height:4px;background:var(--aqua);border-radius:50%;
+  box-shadow:0 0 12px var(--aqua);transform:translateX(-50%);
+}
+.water-ring2{
+  position:absolute;width:380px;height:380px;
+  border:1px solid rgba(0,255,204,0.08);border-radius:50%;
+  animation:spin 20s linear infinite reverse;
+}
+.bottle-container{
+  position:relative;z-index:2;
+  animation:float 4s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-18px)}
+}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.bottle-svg{width:280px;height:auto;filter:drop-shadow(0 20px 60px rgba(0,212,255,0.4))}
+
+/* Animated water drop SVG */
+.water-drops{
+  position:absolute;width:100%;height:100%;pointer-events:none;
+}
+.drop{
+  position:absolute;width:6px;height:6px;
+  background:var(--aqua);border-radius:50%;opacity:0;
+  animation:drop-fall 3s ease-in infinite;
+}
+@keyframes drop-fall{
+  0%{opacity:0;transform:translateY(-20px) scale(0)}
+  20%{opacity:.8;transform:translateY(0) scale(1)}
+  80%{opacity:.3;transform:translateY(60px) scale(.5)}
+  100%{opacity:0;transform:translateY(80px) scale(0)}
+}
+
+/* ── SECTION COMMON ── */
+section{position:relative;z-index:2}
+.section-inner{max-width:1300px;margin:0 auto;padding:0 5%}
+.section-tag{
+  display:inline-block;font-size:.75rem;font-weight:600;
+  color:var(--aqua);letter-spacing:.12em;text-transform:uppercase;
+  margin-bottom:12px;
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,3.5vw,3rem);font-weight:300;
+  line-height:1.15;letter-spacing:-0.01em;
+}
+.section-title strong{font-weight:600}
+
+/* ── TICKER STRIP ── */
+.ticker{
+  background:linear-gradient(90deg,var(--aqua),var(--aqua2));
+  padding:12px 0;overflow:hidden;
+}
+.ticker-track{
+  display:flex;gap:60px;width:max-content;
+  animation:ticker 30s linear infinite;
+}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{
+  font-size:.82rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.1em;color:var(--navy);white-space:nowrap;
+  display:flex;align-items:center;gap:16px;
+}
+.ticker-item::after{content:'◆';font-size:.5rem;opacity:.6}
+
+/* ── FEATURES ── */
+#features{padding:100px 0}
+.features-intro{text-align:center;max-width:600px;margin:0 auto 70px}
+.features-intro .section-title{margin-bottom:16px}
+.features-intro p{color:var(--muted);line-height:1.7}
+.features-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+}
+.feature-card{
+  background:var(--card);border:1px solid var(--border);
+  padding:40px 36px;position:relative;overflow:hidden;
+  transition:all .3s;cursor:default;
+}
+.feature-card:hover{background:rgba(0,212,255,0.06);border-color:rgba(0,212,255,0.4);transform:translateY(-4px)}
+.feature-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--aqua),transparent);
+  opacity:0;transition:.3s;
+}
+.feature-card:hover::before{opacity:1}
+.feature-icon{
+  font-size:2.4rem;margin-bottom:20px;display:block;
+  animation:icon-pulse 3s ease-in-out infinite;
+}
+@keyframes icon-pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+}
+.feature-card h3{
+  font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;
+  margin-bottom:10px;color:var(--text);
+}
+.feature-card p{font-size:.88rem;color:var(--muted);line-height:1.65}
+.feature-badge{
+  display:inline-block;margin-top:16px;
+  padding:4px 12px;border-radius:50px;
+  background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.2);
+  font-size:.72rem;font-weight:600;color:var(--aqua);letter-spacing:.06em;
+}
+
+/* ── PRODUCTS / SHOP ── */
+#shop{padding:100px 0;background:linear-gradient(180deg,transparent,rgba(0,20,40,0.6),transparent)}
+.shop-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:50px;flex-wrap:wrap;gap:20px}
+.filter-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{
+  padding:8px 20px;border-radius:50px;font-size:.82rem;font-weight:500;
+  background:transparent;border:1px solid var(--border);color:var(--muted);
+  cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;
+}
+.filter-btn.active,.filter-btn:hover{
+  background:linear-gradient(135deg,var(--aqua),var(--aqua2));
+  color:var(--navy);border-color:transparent;font-weight:600;
+}
+.products-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;
+}
+.product-card{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  overflow:hidden;transition:all .35s;cursor:pointer;position:relative;
+}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,0.4),0 0 0 1px rgba(0,212,255,0.2)}
+.product-img{
+  height:220px;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.product-img .bg-glow{
+  position:absolute;width:200px;height:200px;
+  border-radius:50%;filter:blur(60px);opacity:.25;transition:.3s;
+}
+.product-card:hover .bg-glow{opacity:.45;transform:scale(1.2)}
+.product-emoji{font-size:4rem;position:relative;z-index:1;transition:.3s}
+.product-card:hover .product-emoji{transform:scale(1.1) translateY(-4px)}
+.product-badge{
+  position:absolute;top:14px;right:14px;
+  padding:4px 12px;border-radius:50px;font-size:.72rem;font-weight:700;
+  letter-spacing:.04em;text-transform:uppercase;
+}
+.badge-new{background:linear-gradient(135deg,var(--aqua),var(--aqua2));color:var(--navy)}
+.badge-hot{background:linear-gradient(135deg,#ff6b35,#ff8c00);color:#fff}
+.badge-sale{background:linear-gradient(135deg,var(--success),#00b248);color:#fff}
+.badge-best{background:linear-gradient(135deg,var(--gold),#e8c87a);color:var(--navy)}
+.product-info{padding:20px 22px 22px}
+.product-info h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;margin-bottom:6px}
+.product-info .desc{font-size:.83rem;color:var(--muted);line-height:1.55;margin-bottom:14px}
+.product-ph{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.15);
+  border-radius:50px;padding:3px 10px;font-size:.75rem;font-weight:600;color:var(--aqua);
+  margin-bottom:14px;
+}
+.product-footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price-block .price{
+  font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;
+  color:var(--text);
+}
+.price-block .old-price{
+  font-size:.8rem;color:var(--muted);text-decoration:line-through;display:block;margin-top:-2px;
+}
+.points-earn{
+  font-size:.72rem;color:var(--gold);font-weight:600;margin-top:2px;
+}
+.btn-add{
+  padding:9px 18px;border-radius:50px;font-size:.82rem;font-weight:600;
+  background:linear-gradient(135deg,var(--aqua),var(--aqua2));
+  color:var(--navy);border:none;cursor:pointer;
+  transition:all .25s;font-family:'DM Sans',sans-serif;white-space:nowrap;
+}
+.btn-add:hover{transform:scale(1.05);box-shadow:0 0 20px rgba(0,212,255,0.4)}
+.btn-add.added{background:linear-gradient(135deg,var(--success),#00b248);color:#fff}
+
+/* ── LOYALTY POINTS ── */
+#points{padding:100px 0}
+.points-hero{
+  background:linear-gradient(135deg,rgba(201,168,76,0.08),rgba(232,200,122,0.04));
+  border:1px solid rgba(201,168,76,0.2);border-radius:24px;
+  padding:60px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+}
+.points-left h2{
+  font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;
+  line-height:1.15;margin-bottom:20px;
+}
+.points-left h2 em{
+  font-style:italic;font-weight:600;color:var(--gold);
+}
+.points-left p{color:var(--muted);line-height:1.7;margin-bottom:32px}
+.points-tiers{display:flex;flex-direction:column;gap:12px}
+.tier{
+  display:flex;align-items:center;gap:16px;
+  padding:14px 20px;border-radius:12px;
+  background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);
+  transition:.2s;
+}
+.tier:hover{background:rgba(201,168,76,0.06);border-color:rgba(201,168,76,0.2)}
+.tier-icon{font-size:1.6rem;width:40px;text-align:center}
+.tier-info{flex:1}
+.tier-name{font-weight:600;font-size:.92rem;margin-bottom:2px}
+.tier-desc{font-size:.78rem;color:var(--muted)}
+.tier-points{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:var(--gold)}
+.points-right{}
+.points-card{
+  background:linear-gradient(135deg,#1a1200,#2a1e00);
+  border:1px solid rgba(201,168,76,0.3);border-radius:20px;
+  padding:36px;position:relative;overflow:hidden;
+}
+.points-card::before{
+  content:'';position:absolute;top:-50px;right:-50px;
+  width:200px;height:200px;
+  background:radial-gradient(var(--gold),transparent);
+  opacity:.08;border-radius:50%;
+}
+.card-label{font-size:.75rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-bottom:8px}
+.card-points-num{
+  font-family:'Syne',sans-serif;font-size:3.5rem;font-weight:800;color:var(--gold);
+  line-height:1;margin-bottom:6px;
+}
+.card-points-num span{font-size:1.5rem;vertical-align:super}
+.card-tier-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);
+  border-radius:50px;padding:5px 14px;font-size:.8rem;font-weight:600;color:var(--gold);
+  margin-bottom:28px;
+}
+.card-progress{margin-bottom:24px}
+.progress-label{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-bottom:8px}
+.progress-bar{height:6px;background:rgba(255,255,255,0.08);border-radius:6px;overflow:hidden}
+.progress-fill{
+  height:100%;border-radius:6px;
+  background:linear-gradient(90deg,var(--gold),#e8c87a);
+  width:0%;transition:width 1.5s cubic-bezier(.16,1,.3,1);
+}
+.points-history{border-top:1px solid rgba(201,168,76,0.15);padding-top:20px}
+.history-item{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:.83rem;
+}
+.history-item .hname{color:var(--muted)}
+.history-item .hpts{font-weight:700}
+.history-item .hpts.earn{color:var(--success)}
+.history-item .hpts.spend{color:var(--red)}
+
+/* ── HOW IT WORKS ── */
+#how{padding:100px 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:60px}
+.step{
+  padding:40px 32px;background:var(--card);border:1px solid var(--border);
+  position:relative;text-align:center;transition:.3s;
+}
+.step:hover{background:rgba(0,212,255,0.04);border-color:rgba(0,212,255,0.3)}
+.step-num{
+  font-family:'Syne',sans-serif;font-size:4rem;font-weight:800;
+  color:rgba(0,212,255,0.06);position:absolute;top:16px;right:20px;
+  line-height:1;
+}
+.step-icon{font-size:2.5rem;margin-bottom:16px;display:block}
+.step h3{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;margin-bottom:8px}
+.step p{font-size:.83rem;color:var(--muted);line-height:1.6}
+.step-arrow{
+  position:absolute;right:-1px;top:50%;transform:translateY(-50%);
+  width:20px;height:2px;background:linear-gradient(90deg,var(--aqua),transparent);
+  z-index:2;
+}
+.step:last-child .step-arrow{display:none}
+
+/* ── TESTIMONIALS ── */
+#reviews{padding:100px 0}
+.reviews-track{
+  display:flex;gap:24px;overflow:hidden;
+  margin-top:50px;position:relative;
+}
+.reviews-track::before,.reviews-track::after{
+  content:'';position:absolute;top:0;bottom:0;width:100px;z-index:3;
+}
+.reviews-track::before{left:0;background:linear-gradient(90deg,var(--navy),transparent)}
+.reviews-track::after{right:0;background:linear-gradient(-90deg,var(--navy),transparent)}
+.reviews-inner{
+  display:flex;gap:24px;width:max-content;
+  animation:slide-reviews 40s linear infinite;
+}
+.reviews-inner:hover{animation-play-state:paused}
+@keyframes slide-reviews{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+.review-card{
+  min-width:320px;background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:28px;flex-shrink:0;
+}
+.review-stars{color:var(--gold);font-size:1rem;margin-bottom:12px;letter-spacing:2px}
+.review-text{font-size:.88rem;color:var(--muted);line-height:1.65;margin-bottom:18px;font-style:italic}
+.reviewer{display:flex;align-items:center;gap:12px}
+.reviewer-avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--aqua),var(--aqua2));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.9rem;color:var(--navy);
+}
+.reviewer-name{font-size:.88rem;font-weight:600}
+.reviewer-loc{font-size:.75rem;color:var(--muted)}
+
+/* ── SUPPORT ── */
+#support{padding:100px 0}
+.support-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:50px}
+.support-card{
+  background:var(--card);border:1px solid var(--border);border-radius:20px;
+  padding:36px;transition:.3s;
+}
+.support-card:hover{border-color:rgba(0,212,255,0.3);background:rgba(0,212,255,0.03)}
+.support-card .icon{font-size:2.5rem;margin-bottom:18px;display:block}
+.support-card h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;margin-bottom:10px}
+.support-card p{font-size:.88rem;color:var(--muted);line-height:1.65;margin-bottom:20px}
+.support-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 22px;border-radius:50px;font-size:.85rem;font-weight:600;
+  background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.25);
+  color:var(--aqua);cursor:pointer;transition:.25s;font-family:'DM Sans',sans-serif;
+}
+.support-btn:hover{background:var(--aqua);color:var(--navy)}
+.support-btn.gold-btn{
+  background:rgba(201,168,76,0.1);border-color:rgba(201,168,76,0.3);color:var(--gold);
+}
+.support-btn.gold-btn:hover{background:var(--gold);color:var(--navy)}
+
+/* FAQ */
+.faq{grid-column:1/-1}
+.faq-list{display:flex;flex-direction:column;gap:2px;margin-top:10px}
+.faq-item{
+  border:1px solid var(--border);border-radius:10px;overflow:hidden;
+  transition:.2s;
+}
+.faq-item:hover{border-color:rgba(0,212,255,0.25)}
+.faq-q{
+  padding:18px 22px;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;
+  font-weight:500;font-size:.92rem;
+}
+.faq-q .toggle{
+  width:28px;height:28px;border-radius:50%;
+  background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--aqua);font-size:1.1rem;transition:.3s;flex-shrink:0;
+}
+.faq-item.open .faq-q .toggle{transform:rotate(45deg);background:var(--aqua);color:var(--navy)}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.16,1,.3,1);
+  padding:0 22px;font-size:.85rem;color:var(--muted);line-height:1.7;
+}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:18px}
+
+/* ── CHAT WIDGET ── */
+#chat-btn{
+  position:fixed;bottom:28px;right:28px;
+  width:60px;height:60px;border-radius:50%;
+  background:linear-gradient(135deg,var(--aqua),var(--aqua2));
+  border:none;cursor:pointer;z-index:600;
+  display:flex;align-items:center;justify-content:center;font-size:1.6rem;
+  box-shadow:0 8px 30px rgba(0,212,255,0.4);
+  transition:all .3s;animation:pulse-btn 2s ease-in-out infinite;
+}
+#chat-btn:hover{transform:scale(1.1);box-shadow:0 12px 40px rgba(0,212,255,0.6)}
+@keyframes pulse-btn{
+  0%,100%{box-shadow:0 8px 30px rgba(0,212,255,0.4)}
+  50%{box-shadow:0 8px 50px rgba(0,212,255,0.7)}
+}
+.chat-dot{
+  position:absolute;top:4px;right:4px;
+  width:14px;height:14px;background:var(--success);
+  border-radius:50%;border:2px solid var(--navy);
+  animation:blink-dot .8s ease-in-out infinite alternate;
+}
+@keyframes blink-dot{from{opacity:1}to{opacity:.4}}
+#chat-panel{
+  position:fixed;bottom:100px;right:28px;
+  width:360px;height:500px;
+  background:var(--deep);border:1px solid var(--border);border-radius:20px;
+  overflow:hidden;z-index:599;
+  transform:scale(.9) translateY(20px);opacity:0;pointer-events:none;
+  transition:all .35s cubic-bezier(.16,1,.3,1);
+  display:flex;flex-direction:column;
+  box-shadow:0 30px 80px rgba(0,0,0,0.5);
+}
+#chat-panel.open{transform:scale(1) translateY(0);opacity:1;pointer-events:all}
+.chat-header{
+  background:linear-gradient(135deg,rgba(0,212,255,0.15),rgba(0,255,204,0.08));
+  border-bottom:1px solid var(--border);
+  padding:18px 20px;display:flex;align-items:center;gap:12px;
+}
+.chat-avatar{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--aqua),var(--aqua2));
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+  flex-shrink:0;
+}
+.chat-info{flex:1}
+.chat-name{font-weight:700;font-size:.95rem}
+.chat-status{font-size:.75rem;color:var(--success);display:flex;align-items:center;gap:5px}
+.chat-status::before{content:'';width:7px;height:7px;background:var(--success);border-radius:50%}
+.chat-close{
+  width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.06);
+  border:none;color:var(--muted);cursor:pointer;font-size:1.1rem;
+  display:flex;align-items:center;justify-content:center;transition:.2s;
+}
+.chat-close:hover{background:rgba(255,0,0,0.15);color:var(--red)}
+.chat-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.chat-body::-webkit-scrollbar{width:3px}
+.chat-body::-webkit-scrollbar-thumb{background:rgba(0,212,255,0.2)}
+.msg{max-width:80%;animation:msg-in .3s cubic-bezier(.16,1,.3,1)}
+@keyframes msg-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.msg.bot{align-self:flex-start}
+.msg.user{align-self:flex-end}
+.msg-bubble{
+  padding:10px 14px;border-radius:14px;font-size:.85rem;line-height:1.55;
+}
+.msg.bot .msg-bubble{
+  background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.15);
+  color:var(--text);border-bottom-left-radius:4px;
+}
+.msg.user .msg-bubble{
+  background:linear-gradient(135deg,var(--aqua),var(--aqua2));
+  color:var(--navy);font-weight:500;border-bottom-right-radius:4px;
+}
+.msg-time{font-size:.68rem;color:var(--muted);margin-top:4px;padding:0 4px}
+.msg.user .msg-time{text-align:right}
+.chat-quick{padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--border)}
+.quick-btn{
+  padding:6px 14px;border-radius:50px;font-size:.75rem;font-weight:500;
+  background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);
+  color:var(--aqua);cursor:pointer;transition:.2s;font-family:'DM Sans',sans-serif;
+}
+.quick-btn:hover{background:var(--aqua);color:var(--navy)}
+.chat-input-row{
+  padding:14px 16px;border-top:1px solid var(--border);
+  display:flex;gap:10px;align-items:center;
+}
+.chat-input{
+  flex:1;background:rgba(255,255,255,0.05);border:1px solid var(--border);
+  border-radius:50px;padding:10px 16px;font-size:.85rem;color:var(--text);
+  outline:none;transition:.2s;font-family:'DM Sans',sans-serif;
+}
+.chat-input:focus{border-color:var(--aqua);background:rgba(0,212,255,0.05)}
+.chat-input::placeholder{color:var(--muted)}
+.chat-send{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--aqua),var(--aqua2));
+  border:none;cursor:pointer;color:var(--navy);font-size:1rem;
+  display:flex;align-items:center;justify-content:center;transition:.2s;
+  flex-shrink:0;
+}
+.chat-send:hover{transform:scale(1.1)}
+
+/* ── CART DRAWER ── */
+#cart-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:700;
+  opacity:0;pointer-events:none;transition:.3s;backdrop-filter:blur(4px);
+}
+#cart-overlay.open{opacity:1;pointer-events:all}
+#cart-drawer{
+  position:fixed;top:0;right:0;bottom:0;width:400px;
+  background:var(--deep);border-left:1px solid var(--border);
+  z-index:701;transform:translateX(100%);transition:transform .4s cubic-bezier(.16,1,.3,1);
+  display:flex;flex-direction:column;
+}
+#cart-drawer.open{transform:translateX(0)}
+.cart-header{
+  padding:24px 24px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.cart-header h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600}
+.cart-close-btn{
+  width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.06);
+  border:none;color:var(--muted);cursor:pointer;font-size:1.2rem;
+  display:flex;align-items:center;justify-content:center;transition:.2s;
+}
+.cart-close-btn:hover{background:rgba(255,0,0,0.15);color:var(--red)}
+.cart-items{flex:1;overflow-y:auto;padding:16px 24px}
+.cart-item{
+  display:flex;gap:14px;padding:16px 0;
+  border-bottom:1px solid rgba(255,255,255,0.05);align-items:center;
+}
+.cart-item-icon{font-size:2.5rem;width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:rgba(0,212,255,0.06);border-radius:12px;flex-shrink:0}
+.cart-item-info{flex:1}
+.cart-item-name{font-weight:600;font-size:.9rem;margin-bottom:4px}
+.cart-item-price{font-size:.85rem;color:var(--aqua);font-weight:700}
+.cart-item-pts{font-size:.72rem;color:var(--gold)}
+.cart-qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qty-btn{
+  width:26px;height:26px;border-radius:50%;background:rgba(0,212,255,0.08);
+  border:1px solid rgba(0,212,255,0.2);color:var(--aqua);cursor:pointer;
+  font-size:1rem;display:flex;align-items:center;justify-content:center;transition:.2s;
+}
+.qty-btn:hover{background:var(--aqua);color:var(--navy)}
+.qty-num{font-size:.85rem;font-weight:700;min-width:20px;text-align:center}
+.cart-remove{
+  color:var(--muted);cursor:pointer;font-size:.9rem;transition:.2s;padding:4px;
+}
+.cart-remove:hover{color:var(--red)}
+.cart-footer{
+  padding:20px 24px;border-top:1px solid var(--border);
+  background:rgba(0,0,0,0.2);
+}
+.cart-total-row{display:flex;justify-content:space-between;margin-bottom:6px;font-size:.9rem}
+.cart-total-row:last-of-type{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;margin-bottom:18px}
+.cart-pts-earn{
+  text-align:center;padding:8px;
+  background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);
+  border-radius:8px;font-size:.78rem;color:var(--gold);font-weight:600;margin-bottom:14px;
+}
+.btn-checkout{
+  width:100%;padding:14px;border-radius:12px;font-size:.95rem;font-weight:700;
+  background:linear-gradient(135deg,var(--aqua),var(--aqua2));color:var(--navy);
+  border:none;cursor:pointer;transition:.3s;font-family:'DM Sans',sans-serif;
+}
+.btn-checkout:hover{opacity:.85;transform:translateY(-1px)}
+.cart-empty{text-align:center;padding:60px 24px;color:var(--muted)}
+.cart-empty .empty-icon{font-size:3.5rem;margin-bottom:12px}
+.cart-empty p{font-size:.9rem}
+
+/* ── FOOTER ── */
+footer{
+  padding:60px 5% 30px;
+  border-top:1px solid var(--border);
+  background:rgba(0,0,0,0.3);
+  position:relative;z-index:2;
+}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand .logo{font-size:1.3rem;margin-bottom:12px;display:block}
+.footer-brand p{font-size:.83rem;color:var(--muted);line-height:1.7;max-width:260px}
+.footer-col h4{font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text);margin-bottom:16px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-col ul li a{font-size:.83rem;color:var(--muted);text-decoration:none;transition:.2s}
+.footer-col ul li a:hover{color:var(--aqua)}
+.footer-bottom{
+  padding-top:24px;border-top:1px solid rgba(255,255,255,0.05);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+}
+.footer-bottom p{font-size:.78rem;color:var(--muted)}
+.social-links{display:flex;gap:10px}
+.social-btn{
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;text-decoration:none;transition:.2s;color:var(--muted);cursor:pointer;
+}
+.social-btn:hover{background:rgba(0,212,255,0.1);border-color:rgba(0,212,255,0.3);color:var(--aqua)}
+
+/* ── TOAST ── */
+#toast{
+  position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:rgba(0,212,255,0.15);border:1px solid rgba(0,212,255,0.3);
+  backdrop-filter:blur(20px);border-radius:50px;
+  padding:12px 24px;font-size:.88rem;font-weight:600;
+  z-index:800;opacity:0;transition:all .4s cubic-bezier(.16,1,.3,1);
+  pointer-events:none;white-space:nowrap;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero-right{display:none}
+  .hero-ctas{justify-content:center}
+  .hero-stats{justify-content:center}
+  .features-grid{grid-template-columns:1fr 1fr}
+  .points-hero{grid-template-columns:1fr;padding:40px}
+  .steps{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  #cart-drawer{width:360px}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .features-grid{grid-template-columns:1fr}
+  .support-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  #cart-drawer{width:100%}
+  #chat-panel{width:calc(100vw - 40px);right:20px}
+  .points-pill{display:none}
+}
+
+/* ── REVEAL ANIMATIONS ── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+
+/* Shimmer loading */
+@keyframes shimmer{
+  0%{background-position:-200% 0}
+  100%{background-position:200% 0}
+}
+.shimmer{
+  background:linear-gradient(90deg,rgba(0,212,255,0.04) 25%,rgba(0,212,255,0.1) 50%,rgba(0,212,255,0.04) 75%);
+  background-size:200% 100%;
+  animation:shimmer 2s infinite;
+}
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Background Ambient -->
+<div class="bg-ambient">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<!-- Toast -->
+<div id="toast">✓ Added to cart</div>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <div class="logo">Dr.<span>Hydro</span>Guard</div>
+  <ul class="nav-links">
+    <li><a href="#features">Science</a></li>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#points">Rewards</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#support">Support</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="points-pill">
+      <span class="icon">⭐</span>
+      <span id="nav-pts">2,450 pts</span>
+    </div>
+    <button class="btn-nav" onclick="toggleCart()">
+      <div class="cart-badge">
+        🛒 Cart <span class="badge" id="cart-count">0</span>
+      </div>
+    </button>
+    <button class="btn-nav filled" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Buy Now</button>
+    <div class="hamburger" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-grid">
+    <div class="hero-left reveal">
+      <div class="hero-tag">Premium Alkaline Technology</div>
+      <h1>Pure Water.<br><em>Pure Health.</em><br>Pure Life.</h1>
+      <p class="hero-sub">Dr. HydroGuard delivers scientifically engineered alkaline water with pH 9.5+, rich in minerals and antioxidants — hydrating your cells at the deepest level.</p>
+      <div class="hero-ctas">
+        <button class="btn-primary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">🌊 Shop Collection</button>
+        <button class="btn-outline" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">Learn How It Works</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="num">9.5+</div>
+          <div class="label">pH Level</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">50K+</div>
+          <div class="label">Happy Customers</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">99.9%</div>
+          <div class="label">Purity Grade</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">12+</div>
+          <div class="label">Minerals</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="water-ring"></div>
+      <div class="water-ring2"></div>
+      <div class="bottle-container">
+        <svg class="bottle-svg" viewBox="0 0 200 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.2"/>
+              <stop offset="100%" stop-color="#00ffcc" stop-opacity="0.1"/>
+            </linearGradient>
+            <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.6"/>
+              <stop offset="50%" stop-color="#00ffcc" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#00d4ff" stop-opacity="0.6"/>
+            </linearGradient>
+            <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#003a6e" stop-opacity="0.8"/>
+            </linearGradient>
+            <linearGradient id="label" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#020f1e"/>
+              <stop offset="100%" stop-color="#041628"/>
+            </linearGradient>
+            <clipPath id="bottle-clip">
+              <path d="M70,50 Q65,30 75,10 L125,10 Q135,30 130,50 L140,80 C160,90 170,110 170,130 L170,320 Q170,340 150,340 L50,340 Q30,340 30,320 L30,130 C30,110 40,90 60,80 Z"/>
+            </clipPath>
+          </defs>
+          <!-- Cap -->
+          <rect x="80" y="2" width="40" height="15" rx="4" fill="url(#bg2)" opacity="0.9"/>
+          <!-- Bottle body -->
+          <path d="M70,50 Q65,30 75,10 L125,10 Q135,30 130,50 L140,80 C160,90 170,110 170,130 L170,320 Q170,340 150,340 L50,340 Q30,340 30,320 L30,130 C30,110 40,90 60,80 Z" fill="url(#bg1)" stroke="url(#bg2)" stroke-width="1.5" opacity="0.9"/>
+          <!-- Water fill -->
+          <clipPath id="clip2">
+            <path d="M70,50 Q65,30 75,10 L125,10 Q135,30 130,50 L140,80 C160,90 170,110 170,130 L170,320 Q170,340 150,340 L50,340 Q30,340 30,320 L30,130 C30,110 40,90 60,80 Z"/>
+          </clipPath>
+          <rect x="30" y="150" width="140" height="200" fill="url(#water)" opacity="0.6" clip-path="url(#clip2)"/>
+          <!-- Wave on water surface -->
+          <path d="M30,155 Q60,145 100,155 Q140,165 170,155" fill="none" stroke="rgba(0,212,255,0.6)" stroke-width="1.5" clip-path="url(#clip2)" style="animation:wave-path 2s ease-in-out infinite"/>
+          <!-- Label area -->
+          <rect x="42" y="160" width="116" height="120" rx="8" fill="url(#label)" opacity="0.9"/>
+          <rect x="42" y="160" width="116" height="120" rx="8" fill="none" stroke="rgba(0,212,255,0.3)" stroke-width="1"/>
+          <!-- Label text -->
+          <text x="100" y="188" text-anchor="middle" font-family="Syne,sans-serif" font-size="9" font-weight="800" fill="#00d4ff">DR. HYDROGUARD</text>
+          <text x="100" y="202" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" font-weight="600" fill="white" font-style="italic">Alkaline</text>
+          <text x="100" y="216" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7" fill="rgba(0,212,255,0.8)" letter-spacing="2">PREMIUM WATER</text>
+          <rect x="60" y="222" width="80" height="1" fill="rgba(0,212,255,0.3)"/>
+          <text x="100" y="235" text-anchor="middle" font-family="Syne,sans-serif" font-size="18" font-weight="800" fill="#00ffcc">pH 9.5+</text>
+          <text x="100" y="248" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="6.5" fill="rgba(255,255,255,0.5)" letter-spacing="1">ELECTROLYTE ENRICHED</text>
+          <text x="100" y="270" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="6" fill="rgba(255,255,255,0.4)">500ml · 12 Minerals · Antioxidant</text>
+          <!-- Shimmer highlight -->
+          <path d="M55,60 Q60,55 65,60 L65,320 Q60,325 55,320 Z" fill="rgba(255,255,255,0.05)"/>
+          <!-- Bubbles -->
+          <circle cx="90" cy="300" r="3" fill="rgba(0,212,255,0.3)" opacity="0.6">
+            <animateTransform attributeName="transform" type="translate" values="0,0;0,-20;0,-40" dur="3s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.6;0.3;0" dur="3s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="110" cy="310" r="2" fill="rgba(0,255,204,0.3)" opacity="0.5">
+            <animateTransform attributeName="transform" type="translate" values="0,0;0,-25;0,-50" dur="4s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.5;0.25;0" dur="4s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="75" cy="290" r="2.5" fill="rgba(0,212,255,0.25)" opacity="0.4">
+            <animateTransform attributeName="transform" type="translate" values="0,0;0,-15;0,-30" dur="2.5s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.4;0.2;0" dur="2.5s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track" id="ticker-track"></div>
+</div>
+
+<!-- ── FEATURES ── -->
+<section id="features">
+  <div class="section-inner">
+    <div class="features-intro reveal">
+      <div class="section-tag">The Science Behind</div>
+      <h2 class="section-title">Why Dr. HydroGuard is <strong>Different</strong></h2>
+      <p>Our multi-stage alkaline filtration process ensures every drop meets pharmaceutical-grade standards.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <span class="feature-icon">🧬</span>
+        <h3>Molecular Hydrogen Rich</h3>
+        <p>Each bottle contains dissolved molecular hydrogen — a powerful antioxidant that neutralizes harmful free radicals at the cellular level.</p>
+        <span class="feature-badge">H₂ Enhanced</span>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <span class="feature-icon">⚗️</span>
+        <h3>12-Stage Purification</h3>
+        <p>Proprietary 12-stage filtration removes 99.9% contaminants while adding 12 essential electrolyte minerals for optimal absorption.</p>
+        <span class="feature-badge">Lab Certified</span>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <span class="feature-icon">🌊</span>
+        <h3>pH 9.5 — 10.0 Guaranteed</h3>
+        <p>Every batch is tested and guaranteed to maintain a stable alkaline pH between 9.5 and 10.0, supporting your body's natural balance.</p>
+        <span class="feature-badge">pH Tested</span>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">⚡</span>
+        <h3>Electrolyte Charged</h3>
+        <p>Infused with Calcium, Magnesium, Potassium, and Sodium in perfect ratios — faster hydration than regular water.</p>
+        <span class="feature-badge">4 Key Minerals</span>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <span class="feature-icon">🌱</span>
+        <h3>Eco-Friendly BPA-Free</h3>
+        <p>100% BPA-free, food-grade PET bottles with our new biodegradable cap. Our refill program saves 80% plastic waste.</p>
+        <span class="feature-badge">Eco Certified</span>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <span class="feature-icon">🏥</span>
+        <h3>Doctor Recommended</h3>
+        <p>Endorsed by 200+ physicians, nutritionists, and sports medicine specialists for daily hydration and wellness support.</p>
+        <span class="feature-badge">200+ Endorsements</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SHOP ── -->
+<section id="shop">
+  <div class="section-inner">
+    <div class="shop-header reveal">
+      <div>
+        <div class="section-tag">Shop Collection</div>
+        <h2 class="section-title">Choose Your <strong>HydroGuard</strong></h2>
+      </div>
+      <div class="filter-tabs" id="filter-tabs">
+        <button class="filter-btn active" data-filter="all">All Products</button>
+        <button class="filter-btn" data-filter="water">Alkaline Water</button>
+        <button class="filter-btn" data-filter="bundle">Bundles</button>
+        <button class="filter-btn" data-filter="device">Devices</button>
+        <button class="filter-btn" data-filter="wellness">Wellness</button>
+      </div>
+    </div>
+    <div class="products-grid" id="products-grid"></div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section id="how">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;max-width:500px;margin:0 auto 0">
+      <div class="section-tag">Simple Process</div>
+      <h2 class="section-title">Start Your Alkaline <strong>Journey</strong></h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <span class="step-icon">🛒</span>
+        <h3>Order Online</h3>
+        <p>Browse our collection, choose your plan, and order in seconds. Free delivery over ₹499.</p>
+        <div class="step-arrow"></div>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <div class="step-num">02</div>
+        <span class="step-icon">📦</span>
+        <h3>Fast Delivery</h3>
+        <p>Cold-chain delivery ensures your water arrives fresh within 24–48 hours.</p>
+        <div class="step-arrow"></div>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-num">03</div>
+        <span class="step-icon">💧</span>
+        <h3>Drink & Earn</h3>
+        <p>Every purchase earns HydroPoints. Redeem for discounts, free products, or exclusive perks.</p>
+        <div class="step-arrow"></div>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-num">04</div>
+        <span class="step-icon">✨</span>
+        <h3>Feel the Difference</h3>
+        <p>Experience better energy, skin hydration, and wellness — guaranteed or full refund.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LOYALTY POINTS ── -->
+<section id="points">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;max-width:540px;margin:0 auto 50px">
+      <div class="section-tag">Rewards Program</div>
+      <h2 class="section-title">Earn, Redeem, <strong>Prosper</strong></h2>
+      <p style="color:var(--muted);line-height:1.7;margin-top:12px">Every drop you drink fills your HydroPoints wallet. More you buy, more you save.</p>
+    </div>
+    <div class="points-hero reveal">
+      <div class="points-left">
+        <h2>The More You <em>Hydrate,</em> The More You Save</h2>
+        <p>HydroRewards is our loyalty program where every purchase earns you points. Reach higher tiers for exclusive benefits, early access, and bigger discounts.</p>
+        <div class="points-tiers">
+          <div class="tier">
+            <div class="tier-icon">💧</div>
+            <div class="tier-info">
+              <div class="tier-name">Hydro Starter</div>
+              <div class="tier-desc">0 – 999 points · 5% off every order</div>
+            </div>
+            <div class="tier-points">1 pt/₹10</div>
+          </div>
+          <div class="tier">
+            <div class="tier-icon">🌊</div>
+            <div class="tier-info">
+              <div class="tier-name">Hydro Plus</div>
+              <div class="tier-desc">1,000 – 4,999 points · 10% off + free shipping</div>
+            </div>
+            <div class="tier-points">1.5 pt/₹10</div>
+          </div>
+          <div class="tier">
+            <div class="tier-icon">⚡</div>
+            <div class="tier-info">
+              <div class="tier-name">Hydro Elite</div>
+              <div class="tier-desc">5,000 – 14,999 points · 15% off + priority support</div>
+            </div>
+            <div class="tier-points">2 pt/₹10</div>
+          </div>
+          <div class="tier">
+            <div class="tier-icon">👑</div>
+            <div class="tier-info">
+              <div class="tier-name">Hydro Legend</div>
+              <div class="tier-desc">15,000+ points · 25% off + free monthly box</div>
+            </div>
+            <div class="tier-points">3 pt/₹10</div>
+          </div>
+        </div>
+      </div>
+      <div class="points-right">
+        <div class="points-card">
+          <div class="card-label">Your HydroPoints Balance</div>
+          <div class="card-points-num"><span>⭐</span> <span id="pts-display">2,450</span></div>
+          <div class="card-tier-badge">🌊 Hydro Plus Member</div>
+          <div class="card-progress">
+            <div class="progress-label">
+              <span>Progress to Elite</span>
+              <span id="pts-remaining">2,550 pts to go</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progress-fill" style="width:49%"></div>
+            </div>
+          </div>
+          <div class="points-history">
+            <div style="font-size:.75rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:10px">Recent Activity</div>
+            <div class="history-item">
+              <span class="hname">Alkaline Pack x2</span>
+              <span class="hpts earn">+120 pts</span>
+            </div>
+            <div class="history-item">
+              <span class="hname">Referral Bonus</span>
+              <span class="hpts earn">+300 pts</span>
+            </div>
+            <div class="history-item">
+              <span class="hname">Redeemed Discount</span>
+              <span class="hpts spend">-200 pts</span>
+            </div>
+            <div class="history-item">
+              <span class="hname">Daily Login Bonus</span>
+              <span class="hpts earn">+10 pts</span>
+            </div>
+            <div class="history-item">
+              <span class="hname">Review Written</span>
+              <span class="hpts earn">+50 pts</span>
+            </div>
+          </div>
+          <button class="btn-primary" style="width:100%;margin-top:20px;border-radius:10px" onclick="redeemPoints()">🎁 Redeem Points</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="reviews">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;max-width:500px;margin:0 auto 0">
+      <div class="section-tag">Customer Reviews</div>
+      <h2 class="section-title">50,000+ <strong>Happy Hydrators</strong></h2>
+    </div>
+  </div>
+  <div class="reviews-track">
+    <div class="reviews-inner" id="reviews-inner"></div>
+  </div>
+</section>
+
+<!-- ── SUPPORT ── -->
+<section id="support">
+  <div class="section-inner">
+    <div class="reveal" style="max-width:500px">
+      <div class="section-tag">Customer Care</div>
+      <h2 class="section-title">We're Here to <strong>Help</strong></h2>
+      <p style="color:var(--muted);margin-top:12px;line-height:1.7">Our dedicated support team is available 7 days a week to assist you with orders, products, and health guidance.</p>
+    </div>
+    <div class="support-grid">
+      <div class="support-card reveal">
+        <span class="icon">💬</span>
+        <h3>Live Chat Support</h3>
+        <p>Chat with our specialists in real-time. Average response time is under 2 minutes. Available 8AM – 10PM IST.</p>
+        <button class="support-btn" onclick="openChat()">Start Live Chat →</button>
+      </div>
+      <div class="support-card reveal reveal-delay-1">
+        <span class="icon">📞</span>
+        <h3>Call Us Directly</h3>
+        <p>Speak to a HydroGuard specialist directly for personalised advice on hydration plans and orders.</p>
+        <button class="support-btn" onclick="showToast('📞 Calling: 1800-HYDRO-01')">📞 1800-HYDRO-01</button>
+      </div>
+      <div class="support-card reveal">
+        <span class="icon">🚚</span>
+        <h3>Track Your Order</h3>
+        <p>Real-time order tracking with live GPS map. Get WhatsApp and SMS notifications at every step.</p>
+        <button class="support-btn gold-btn" onclick="showToast('📦 Opening order tracker...')">Track Order →</button>
+      </div>
+      <div class="support-card reveal reveal-delay-1">
+        <span class="icon">↩️</span>
+        <h3>Easy Returns</h3>
+        <p>Not satisfied? Our 30-day no-questions-asked return policy ensures you're never at a loss. Full refund guaranteed.</p>
+        <button class="support-btn gold-btn" onclick="showToast('✅ Return request initiated')">Initiate Return →</button>
+      </div>
+      <div class="support-card faq reveal" style="grid-column:1/-1">
+        <span class="icon">❓</span>
+        <h3>Frequently Asked Questions</h3>
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="section-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo">Dr.<span>Hydro</span>Guard</span>
+        <p>Premium alkaline water engineered for peak human performance. Science-backed. Doctor-recommended. Nature-inspired.</p>
+        <div class="social-links" style="margin-top:20px">
+          <div class="social-btn" onclick="showToast('🐦 Opening Twitter...')">𝕏</div>
+          <div class="social-btn" onclick="showToast('📸 Opening Instagram...')">📸</div>
+          <div class="social-btn" onclick="showToast('📘 Opening Facebook...')">ƒ</div>
+          <div class="social-btn" onclick="showToast('▶ Opening YouTube...')">▶</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#">Alkaline Water</a></li>
+          <li><a href="#">Sparkling Water</a></li>
+          <li><a href="#">Mineral Drops</a></li>
+          <li><a href="#">Filtration Devices</a></li>
+          <li><a href="#">Bundle Packs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Science & Research</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press & Media</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Refund Policy</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">FDA Disclosure</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Dr. HydroGuard Alkaline Water. All rights reserved. | FSSAI Lic: 10819010001234</p>
+      <p style="color:var(--aqua)">🌊 Purify · Hydrate · Thrive</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ── CHAT WIDGET ── -->
+<button id="chat-btn" onclick="toggleChat()">
+  💬
+  <div class="chat-dot"></div>
+</button>
+
+<div id="chat-panel">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div class="chat-info">
+      <div class="chat-name">HydroBot AI</div>
+      <div class="chat-status">Online — Ready to help</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-body" id="chat-body"></div>
+  <div class="chat-quick" id="chat-quick">
+    <button class="quick-btn" onclick="sendQuick('Track my order')">📦 Track Order</button>
+    <button class="quick-btn" onclick="sendQuick('What are my points?')">⭐ My Points</button>
+    <button class="quick-btn" onclick="sendQuick('Best product for me?')">💧 Recommend</button>
+    <button class="quick-btn" onclick="sendQuick('Return policy')">↩️ Returns</button>
+  </div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chat-input" type="text" placeholder="Type your message..." onkeydown="if(event.key==='Enter')sendChat()"/>
+    <button class="chat-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<!-- ── CART DRAWER ── -->
+<div id="cart-overlay" onclick="toggleCart()"></div>
+<div id="cart-drawer">
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button class="cart-close-btn" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-list"></div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-total-row">
+      <span>Subtotal</span><span id="cart-subtotal">₹0</span>
+    </div>
+    <div class="cart-total-row">
+      <span>Discount</span><span id="cart-discount" style="color:var(--success)">-₹0</span>
+    </div>
+    <div class="cart-total-row">
+      <span>Total</span><span id="cart-total">₹0</span>
+    </div>
+    <div class="cart-pts-earn">⭐ You'll earn <span id="cart-pts-earn">0</span> HydroPoints on this order!</div>
+    <button class="btn-checkout" onclick="checkout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<script>
+// ── DATA ── //
+const products = [
+  {id:1,name:'HydroGuard Classic 500ml',desc:'Our signature alkaline water with pH 9.5+ and 8 essential minerals. Perfect for everyday hydration.',price:49,oldPrice:65,emoji:'💧',color:'#00d4ff',badge:'best',badgeText:'Best Seller',category:'water',ph:'pH 9.5',pts:5},
+  {id:2,name:'HydroGuard Sport 1L',desc:'High-capacity bottle enriched with electrolytes for athletes and active lifestyles. pH 9.8.',price:89,oldPrice:null,emoji:'🌊',color:'#00ffcc',badge:'hot',badgeText:'Hot',category:'water',ph:'pH 9.8',pts:9},
+  {id:3,name:'HydroGuard Premium 1.5L',desc:'Family-size premium alkaline water for daily household use. Eco-refill compatible.',price:129,oldPrice:160,emoji:'🫧',color:'#0099ff',badge:'sale',badgeText:'Sale',category:'water',ph:'pH 9.5',pts:13},
+  {id:4,name:'Monthly Starter Pack (30 bottles)',desc:'30 × 500ml Classic bottles delivered monthly. Best value for committed hydrators.',price:1299,oldPrice:1800,emoji:'📦',color:'#c9a84c',badge:'sale',badgeText:'-28%',category:'bundle',ph:'pH 9.5',pts:130},
+  {id:5,name:'Family Bundle — 60 Bottles',desc:'60 × 1L Sport bottles for the whole family. Free doorstep delivery included.',price:4999,oldPrice:6000,emoji:'🏠',color:'#00d4ff',badge:'best',badgeText:'Popular',category:'bundle',ph:'pH 9.8',pts:500},
+  {id:6,name:'HydroGuard Ionizer Pro',desc:'Home alkaline water ionizer — produces pH 8.0–11.0 water on demand from your tap.',price:12999,oldPrice:18000,emoji:'⚙️',color:'#7c3aed',badge:'new',badgeText:'New',category:'device',ph:'pH 8-11',pts:1300},
+  {id:7,name:'Portable Ionizer Stick',desc:'Instant alkaline conversion stick for any bottle. Travel-friendly, lasts 3 months.',price:799,oldPrice:999,emoji:'🪄',color:'#00ffcc',badge:'new',badgeText:'New',category:'device',ph:'pH +1.5',pts:80},
+  {id:8,name:'HydroGuard Collagen Drops',desc:'Mineral concentrate + collagen peptides. Add 5 drops to any water for hydration + skin glow.',price:599,oldPrice:null,emoji:'✨',color:'#ff6b9d',badge:'hot',badgeText:'Trending',category:'wellness',ph:'Neutral',pts:60},
+];
+
+const reviews = [
+  {text:"I switched to Dr. HydroGuard 3 months ago and honestly feel more energetic. My doctor noticed improvement in my hydration levels during my last check-up.",name:"Priya Sharma",loc:"Mumbai",rating:5,init:"P"},
+  {text:"The Ionizer Pro is worth every rupee. I now have unlimited alkaline water at home. Customer support was incredibly helpful with setup.",name:"Rajesh Patel",loc:"Ahmedabad",rating:5,init:"R"},
+  {text:"Taste is noticeably smoother than regular bottled water. My kids love it too! The HydroPoints rewards program is a genius idea.",name:"Anita Verma",loc:"Delhi",rating:4,init:"A"},
+  {text:"Fast delivery, excellent packaging, and the quality is consistent. Been a HydroElite member for 6 months now.",name:"Suresh Kumar",loc:"Bangalore",rating:5,init:"S"},
+  {text:"As a fitness trainer, I recommend HydroGuard Sport to all my clients. Better post-workout recovery and no aftertaste.",name:"Meera Singh",loc:"Pune",rating:5,init:"M"},
+  {text:"The monthly subscription is a game-changer. Set it and forget it — always hydrated. The points add up fast!",name:"Arjun Nair",loc:"Chennai",rating:4,init:"A"},
+  {text:"Noticed clearer skin after 6 weeks. Could be the minerals or the antioxidants — either way I'm a convert.",name:"Divya Reddy",loc:"Hyderabad",rating:5,init:"D"},
+  {text:"Return policy was seamless when I accidentally ordered wrong size. Team responded in under 3 minutes on chat!",name:"Vikram Joshi",loc:"Kolkata",rating:5,init:"V"},
+];
+
+const faqs = [
+  {q:"What makes alkaline water different from regular water?",a:"Alkaline water has a higher pH (above 7.0), which may help neutralize acid in the body. Dr. HydroGuard also adds electrolytes and molecular hydrogen — making it significantly more hydrating and antioxidant-rich than regular water."},
+  {q:"How many HydroPoints do I earn per purchase?",a:"You earn 1 point per ₹10 spent at Starter tier, 1.5 pts/₹10 at Hydro Plus, 2 pts/₹10 at Elite, and 3 pts/₹10 at Legend. Points can be redeemed at 100 pts = ₹10 discount."},
+  {q:"Is Dr. HydroGuard safe for children and elderly?",a:"Yes! Our water is FSSAI certified, BPA-free, and safe for all ages. The balanced mineral profile is actually recommended for bone health in older adults and for active growing children."},
+  {q:"How does the monthly subscription work?",a:"Choose your bundle, set your delivery frequency (weekly, bi-weekly, or monthly), and we auto-deliver. You can pause, skip, or cancel any time — no lock-in contracts. Subscribers save up to 25%."},
+  {q:"Can I return products if unsatisfied?",a:"Absolutely. We offer a 30-day no-questions-asked return policy. For devices, we provide a 6-month performance guarantee. Just contact support and we'll process your full refund within 2-3 business days."},
+];
+
+const chatResponses = {
+  'track my order': "I can track your order! Please provide your Order ID or registered phone number and I'll pull up real-time status. Alternatively, check your email for a tracking link. 📦",
+  'what are my points?': "Your current HydroPoints balance is **2,450 pts** — you're at Hydro Plus tier! You need 2,550 more points to reach Elite status with 15% off every order. Keep hydrating! 💧⭐",
+  'best product for me?': "Great question! For everyday hydration: **HydroGuard Classic 500ml** — great value at ₹49. For workouts: **Sport 1L** with extra electrolytes. Want unlimited alkaline water at home? The **Ionizer Pro** pays for itself in 12 months! What's your main goal? 🎯",
+  'return policy': "Our return policy is hassle-free! ✅\n• **Water products**: 30-day return if quality issue\n• **Devices**: 6-month performance guarantee\n• **Full refund** within 2-3 business days\n\nJust say 'I want to return' and I'll start the process!",
+  'default': "Thanks for your message! I'm HydroBot — here to help with orders, products, points, and anything HydroGuard. 💧 Could you be more specific so I can assist you better?"
+};
+
+// ── STATE ── //
+let cart = [];
+let totalPoints = 2450;
+
+// ── CURSOR ── //
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX - 6 + 'px';
+  cursor.style.top = e.clientY - 6 + 'px';
+  ring.style.left = e.clientX - 18 + 'px';
+  ring.style.top = e.clientY - 18 + 'px';
+});
+document.addEventListener('mousedown', () => cursor.style.transform = 'scale(1.8)');
+document.addEventListener('mouseup', () => cursor.style.transform = 'scale(1)');
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => ring.style.transform = 'scale(1.5)');
+  el.addEventListener('mouseleave', () => ring.style.transform = 'scale(1)');
+});
+
+// ── NAV SCROLL ── //
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 80);
+});
+
+// ── TICKER ── //
+const tickerItems = ['Premium Alkaline Water','pH 9.5+ Guaranteed','Free Delivery over ₹499','Earn HydroPoints Every Purchase','Doctor Recommended','FSSAI Certified','30-Day Money Back','50,000+ Happy Customers'];
+const t = document.getElementById('ticker-track');
+const fullItems = [...tickerItems,...tickerItems].map(i=>`<div class="ticker-item">${i}</div>`).join('');
+t.innerHTML = fullItems + fullItems;
+
+// ── PRODUCTS ── //
+function renderProducts(filter='all') {
+  const grid = document.getElementById('products-grid');
+  const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card" data-id="${p.id}">
+      <div class="product-img">
+        <div class="bg-glow" style="background:radial-gradient(${p.color},transparent)"></div>
+        <span class="product-emoji">${p.emoji}</span>
+        <div class="product-badge badge-${p.badge}">${p.badgeText}</div>
+      </div>
+      <div class="product-info">
+        <h3>${p.name}</h3>
+        <p class="desc">${p.desc}</p>
+        <div class="product-ph">⚗️ ${p.ph}</div>
+        <div class="product-footer">
+          <div class="price-block">
+            <span class="price">₹${p.price.toLocaleString('en-IN')}</span>
+            ${p.oldPrice ? `<span class="old-price">₹${p.oldPrice.toLocaleString('en-IN')}</span>` : ''}
+            <div class="points-earn">+${p.pts} HydroPoints</div>
+          </div>
+          <button class="btn-add" onclick="addToCart(${p.id},this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+document.getElementById('filter-tabs').addEventListener('click', e => {
+  if(e.target.classList.contains('filter-btn')) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    renderProducts(e.target.dataset.filter);
+  }
+});
+
+renderProducts();
+
+// ── CART ── //
+function addToCart(id, btn) {
+  const p = products.find(x => x.id === id);
+  const existing = cart.find(x => x.id === id);
+  if(existing) existing.qty++;
+  else cart.push({...p, qty: 1});
+  updateCartUI();
+  btn.textContent = '✓ Added!';
+  btn.classList.add('added');
+  setTimeout(() => { btn.textContent = 'Add to Cart'; btn.classList.remove('added'); }, 1500);
+  showToast(`✓ ${p.name} added to cart!`);
+}
+
+function updateCartUI() {
+  const count = cart.reduce((s,i) => s + i.qty, 0);
+  document.getElementById('cart-count').textContent = count;
+  const list = document.getElementById('cart-items-list');
+  const footer = document.getElementById('cart-footer');
+  if(cart.length === 0) {
+    list.innerHTML = `<div class="cart-empty"><div class="empty-icon">🛒</div><p>Your cart is empty.<br>Explore our alkaline water collection!</p></div>`;
+    footer.style.display = 'none';
+    return;
+  }
+  footer.style.display = 'block';
+  list.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-icon">${item.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">₹${item.price.toLocaleString('en-IN')}</div>
+        <div class="cart-item-pts">+${item.pts * item.qty} pts</div>
+        <div class="cart-qty">
+          <button class="qty-btn" onclick="updateQty(${item.id},-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="updateQty(${item.id},1)">+</button>
+        </div>
+      </div>
+      <div class="cart-remove" onclick="removeItem(${item.id})" title="Remove">🗑</div>
+    </div>
+  `).join('');
+  const sub = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  const disc = sub >= 500 ? Math.floor(sub * 0.05) : 0;
+  const total = sub - disc;
+  const pts = cart.reduce((s,i) => s + i.pts * i.qty, 0);
+  document.getElementById('cart-subtotal').textContent = `₹${sub.toLocaleString('en-IN')}`;
+  document.getElementById('cart-discount').textContent = `-₹${disc.toLocaleString('en-IN')}`;
+  document.getElementById('cart-total').textContent = `₹${total.toLocaleString('en-IN')}`;
+  document.getElementById('cart-pts-earn').textContent = pts;
+}
+
+function updateQty(id, delta) {
+  const item = cart.find(x => x.id === id);
+  if(!item) return;
+  item.qty = Math.max(1, item.qty + delta);
+  updateCartUI();
+}
+
+function removeItem(id) {
+  cart = cart.filter(x => x.id !== id);
+  updateCartUI();
+  showToast('🗑 Item removed');
+}
+
+function toggleCart() {
+  document.getElementById('cart-overlay').classList.toggle('open');
+  document.getElementById('cart-drawer').classList.toggle('open');
+}
+
+function checkout() {
+  const pts = cart.reduce((s,i) => s + i.pts * i.qty, 0);
+  totalPoints += pts;
+  document.getElementById('pts-display').textContent = totalPoints.toLocaleString('en-IN');
+  document.getElementById('nav-pts').textContent = totalPoints.toLocaleString('en-IN') + ' pts';
+  cart = [];
+  updateCartUI();
+  toggleCart();
+  showToast(`🎉 Order placed! +${pts} HydroPoints earned!`);
+}
+
+// ── REVIEWS ── //
+function renderReviews() {
+  const inner = document.getElementById('reviews-inner');
+  const doubled = [...reviews, ...reviews];
+  inner.innerHTML = doubled.map(r => `
+    <div class="review-card">
+      <div class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+      <p class="review-text">"${r.text}"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">${r.init}</div>
+        <div>
+          <div class="reviewer-name">${r.name}</div>
+          <div class="reviewer-loc">📍 ${r.loc}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+renderReviews();
+
+// ── FAQ ── //
+function renderFAQ() {
+  const list = document.getElementById('faq-list');
+  list.innerHTML = faqs.map((f,i) => `
+    <div class="faq-item" onclick="toggleFAQ(${i})">
+      <div class="faq-q">
+        <span>${f.q}</span>
+        <div class="toggle">+</div>
+      </div>
+      <div class="faq-a">${f.a}</div>
+    </div>
+  `).join('');
+}
+
+function toggleFAQ(i) {
+  const items = document.querySelectorAll('.faq-item');
+  items[i].classList.toggle('open');
+}
+
+renderFAQ();
+
+// ── CHAT ── //
+let chatOpen = false;
+const botMessages = [
+  {role:'bot',text:'👋 Hello! I\'m HydroBot, your personal alkaline water assistant. How can I help you today?',time:getTime()},
+];
+
+function getTime() {
+  return new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+}
+
+function renderChat() {
+  const body = document.getElementById('chat-body');
+  body.innerHTML = botMessages.map(m => `
+    <div class="msg ${m.role}">
+      <div class="msg-bubble">${m.text.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>')}</div>
+      <div class="msg-time">${m.time}</div>
+    </div>
+  `).join('');
+  body.scrollTop = body.scrollHeight;
+}
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  document.getElementById('chat-panel').classList.toggle('open', chatOpen);
+  if(chatOpen) renderChat();
+}
+
+function openChat() {
+  if(!chatOpen) toggleChat();
+}
+
+function sendChat() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if(!text) return;
+  botMessages.push({role:'user',text,time:getTime()});
+  input.value = '';
+  renderChat();
+  setTimeout(() => {
+    const key = Object.keys(chatResponses).find(k => text.toLowerCase().includes(k));
+    const reply = chatResponses[key || 'default'];
+    botMessages.push({role:'bot',text:reply,time:getTime()});
+    renderChat();
+  }, 800);
+}
+
+function sendQuick(text) {
+  document.getElementById('chat-input').value = text;
+  sendChat();
+}
+
+// ── POINTS REDEEM ── //
+function redeemPoints() {
+  if(totalPoints < 100) { showToast('⚠️ Need 100+ points to redeem'); return; }
+  const redeemed = Math.floor(totalPoints / 100) * 100;
+  const discount = redeemed / 10;
+  totalPoints -= redeemed;
+  document.getElementById('pts-display').textContent = totalPoints.toLocaleString('en-IN');
+  document.getElementById('nav-pts').textContent = totalPoints.toLocaleString('en-IN') + ' pts';
+  showToast(`🎁 Redeemed ${redeemed} pts = ₹${discount} discount applied!`);
+}
+
+// ── TOAST ── //
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ── REVEAL ANIMATIONS ── //
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── PROGRESS BAR ANIMATE ── //
+const progressObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      document.getElementById('progress-fill').style.width = '49%';
+    }
+  });
+}, {threshold:0.3});
+
+const pSection = document.getElementById('points');
+if(pSection) progressObserver.observe(pSection);
+
+// ── MOBILE MENU ── //
+function toggleMobileMenu() {
+  const links = document.querySelector('.nav-links');
+  if(links.style.display === 'flex') {
+    links.style.display = 'none';
+  } else {
+    links.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:rgba(2,15,30,0.97);padding:24px 5%;gap:20px;border-bottom:1px solid rgba(0,212,255,0.15);backdrop-filter:blur(20px);z-index:100';
+  }
+}
+
+// init cart
+updateCartUI();
+</script>
+</body>
+</html>
